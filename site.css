@@ -1,0 +1,42 @@
+/* Commun à toutes les pages : comparateur, lecteurs, mascotte. Les couleurs viennent de chaque page. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.reseau svg{width:1.4em;height:1.4em;fill:currentColor;flex:none}
+
+.comparateur{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#000;--x:50%}
+.comparateur video{position:absolute;top:0;left:0;width:100%;height:200%;object-fit:fill;pointer-events:none}
+.comparateur canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--x))}
+.comparateur input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.comparateur:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.tete{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--tete)}
+.tete::before{content:"";position:absolute;top:0;left:50%;width:26px;height:32px;transform:translateX(-50%);background:var(--tete);clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%)}
+.tete span{position:absolute;bottom:16px;padding:5px 11px;font-weight:700;font-size:15px;background:#000;color:#fff;border-radius:5px}
+.tete span:first-child{right:16px}
+.tete span:last-child{left:16px}
+.intro canvas{transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
+.intro .tete{transition:left 1.5s cubic-bezier(.7,0,.2,1)}
+
+.barre{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.pause{min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+.clips{position:relative;display:flex;gap:3px}
+.clip{flex:1 1 0;min-width:0;height:48px;padding:0 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-weight:600;font-size:15px;color:#000;background:var(--c);border-radius:5px;opacity:.55}
+.clip:hover,.clip.actif{opacity:1}
+.tete-piste{position:absolute;top:-6px;bottom:-6px;left:0;width:3px;background:var(--tete);pointer-events:none}
+
+.ecran{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000}
+.ecran.haut{aspect-ratio:9/16}
+.ecran img,.ecran video,.ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.formats{display:grid;gap:16px}
+/* 16:9 et 9:16 à la même hauteur : colonnes proportionnelles aux ratios */
+.double .formats{grid-template-columns:1.7778fr .5625fr}
+
+.iris,.paupiere{transition:transform .12s ease-out}
+.canard{display:block;overflow:visible}
+.canard .paupiere{animation:cligne 6s infinite}
+@keyframes cligne{0%,95%,100%{transform:none}97.5%{transform:translateY(46px)}}
+
+@media (max-width:640px){.clip{font-size:0;padding:0}.double .formats{grid-template-columns:1fr}.double .ecran.haut{width:66%;margin:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
