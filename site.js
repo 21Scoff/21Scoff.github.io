@@ -14,7 +14,7 @@ const SITE = {
       video: "https://youtu.be/CrTQNhwL6rc", mobile: "https://youtube.com/shorts/sRrtQOAPb-w" },
     { titre: "Annonce streameur", texte: "Un appel Discord entre trois streameurs tourne à la bande-annonce : direction la Thaïlande, objectif rank 1.",
       video: "https://youtu.be/Cn0MqEPeaL0", mobile: "https://youtube.com/shorts/LtY-M7AXU3c", extrait: "media/annonce.mp4" },
-    { titre: "Quand tu maîtrises CapCut", texte: "Un edit Valorant monté sur CapCut.", video: "https://youtu.be/jEDUX6LFLX8" },
+    { titre: "Edit Valorant", texte: "Un edit de gameplay Valorant, monté sur Premiere Pro et After Effects.", video: "https://youtu.be/jEDUX6LFLX8" },
   ],
 };
 /* ================================================================================== */
