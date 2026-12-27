@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoff : tous mes liens</title>
+<meta name="description" content="Portfolio, TikTok, YouTube, X, Discord et e-mail au même endroit.">
+<meta property="og:title" content="Scoff : tous mes liens">
+<meta property="og:description" content="Portfolio, TikTok, YouTube, X, Discord et e-mail au même endroit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://21scoff.github.io/liens/">
+<meta property="og:image" content="https://21scoff.github.io/media/partage-liens.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../media/icone.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rethink+Sans:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+:root{--focus:#1f4d70;--encre:#1d0f1f}
+body{min-height:100svh;display:grid;align-content:center;background:#f6d98f;color:var(--encre);font:500 17px/1.4 "Rethink Sans",system-ui,sans-serif}
+main{width:min(440px,100% - 40px);margin:auto;padding:16px 0 24px}
+h1{font:400 clamp(44px,13vw,60px)/1 "Bowlby One",Impact,sans-serif;text-align:center}
+main>p{margin:8px 0 0;text-align:center;font-size:18px}
+/* le canard dépasse de derrière le premier bouton */
+.mascotte{height:min(290px,34svh);overflow:hidden}
+.canard{width:min(290px,34svh);margin:auto}
+.liens{position:relative;display:grid;gap:10px}
+.reseau{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;width:100%;min-height:58px;padding:0 20px;text-align:left;text-decoration:none;background:#fff;border:4px solid var(--encre);border-radius:18px}
+.reseau svg{width:26px;height:26px}
+.nom{font-weight:800;font-size:19px}
+.reseau:hover{background:#d2fbd0}
+.reseau:active{transform:translateY(2px)}
+.portfolio{grid-template-columns:1fr auto;min-height:68px;background:#4a1f4d;color:#fff}
+.portfolio:hover{background:#1f4d70}
+@media (max-width:360px){.pseudo{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Scoff</h1>
+  <p>Monteur vidéo et motion designer</p>
+  <div class="mascotte" id="mascotte"></div>
+  <div class="liens" id="liens"><a class="reseau portfolio" href="../"><span class="nom">Voir mes montages</span><span class="pseudo">Portfolio</span></a></div>
+</main>
+<script src="../site.js"></script>
+<script>
+canard($("mascotte"));
+$("liens").append(...[...SITE.reseaux, MAIL].map(lienReseau));
+</script>
+</body>
+</html>
