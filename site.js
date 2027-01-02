@@ -10,8 +10,12 @@ const SITE = {
     { id: "x", nom: "X", pseudo: "@Scoffmp4", url: "https://x.com/Scoffmp4" },
     { id: "discord", nom: "Discord", pseudo: "21scoff.", copie: "21scoff." },
   ],
-  projets: [ // video = 16:9 ; mobile = 9:16 (facultatif) ; extrait = boucle muette (facultatif)
+  projets: [ // video = 16:9 ; mobile = 9:16 (facultatif) ; extrait = boucle muette (facultatif) ; vues = chiffres affichés (facultatif)
+    { titre: "Test monteur @TiboInShape, version extrême", texte: "Chaque phrase de Tibo InShape est prise au pied de la lettre, en beaucoup trop grand, dans de vrais décors.",
+      vues: "94 000 vues sur TikTok en 8 heures (relevé du 2 janvier 2027)",
+      video: "https://youtu.be/VRMoVFizySI", mobile: "https://youtube.com/shorts/ydPi0yXsHec" },
     { titre: "Test monteur @TiboInShape", texte: "Tibo InShape donne quinze consignes face caméra. Chacune s'exécute au moment où il la prononce, avec le rush et la timeline visibles à côté.",
+      vues: "347 000 vues sur YouTube en 6 jours (relevé du 2 janvier 2027)",
       video: "https://youtu.be/CrTQNhwL6rc", mobile: "https://youtube.com/shorts/sRrtQOAPb-w" },
     { titre: "Annonce streameur", texte: "Un appel Discord entre trois streameurs tourne à la bande-annonce : direction la Thaïlande, objectif rank 1.",
       video: "https://youtu.be/Cn0MqEPeaL0", mobile: "https://youtube.com/shorts/LtY-M7AXU3c", extrait: "media/annonce.mp4" },
@@ -79,7 +83,7 @@ function lecteur(url, titre, haut, extrait) {
 
 const projets = () => SITE.projets.map(p => el("article", { className: p.mobile ? "projet double" : "projet" },
   el("div", { className: "formats" }, lecteur(p.video, p.titre, false, p.extrait), ...(p.mobile ? [lecteur(p.mobile, p.titre + " (format téléphone)", true)] : [])),
-  el("div", { className: "legende" }, el("h3", { textContent: p.titre }), el("p", { textContent: p.texte }))));
+  el("div", { className: "legende" }, el("h3", { textContent: p.titre }), el("p", { textContent: p.texte }), ...(p.vues ? [el("p", { className: "vues", textContent: p.vues })] : []))));
 
 const icone = id => svg(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[id]}"/></svg>`);
 
